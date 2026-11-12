@@ -3,6 +3,9 @@ import json, os, re
 import engine as G
 E = G.E
 NB_BOOK = G.BOOK + '?utm_source=' + G.DOMAIN + '&utm_medium=referral&utm_campaign=sister_site'  # Namaste Bookshop booking page, tagged per sister site
+
+def NB(path):  # Namaste Bookshop guide page, tagged per sister site
+    return 'https://namastebookshop.com/pages/' + path + '?utm_source=' + G.DOMAIN + '&utm_medium=referral&utm_campaign=sister_site'
 BUSINESS_TYPE = 'Store'
 THEME_COLOR = '#2a1640'
 FONTS = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap'
@@ -193,7 +196,8 @@ def pages():
                 f'<h2>Where you sit</h2><p>In-person readings take place either at the tables inside Namaste Bookshop, {G.ADDR}, or in the private rooms upstairs at {G.HC_STREET}. '
                 f'Your booking confirmation tells you where to go.</p>'
                 f'<h2>Questions people ask before booking</h2><dl class="faq">' + ''.join(f'<dt>{q}</dt><dd>{a}</dd>' for q, a in faq) + '</dl>'
-                f'<p><a class="pill big" href="{E(NB_BOOK)}">Book a reading</a> <a class="ghost" href="/readers/">Choose a reader</a></p></section>')
+                f'<p><a class="pill big" href="{E(NB_BOOK)}">Book a reading</a> <a class="ghost" href="/readers/">Choose a reader</a></p>'
+                f'<p>Coming with a particular question? The bookshop keeps short guides to <a href="{E(NB("love-tarot-reading-nyc"))}">love readings</a>, <a href="{E(NB("career-tarot-reading-nyc"))}">career and money readings</a> and <a href="{E(NB("evening-tarot-reading-nyc"))}">readings after work</a>.</p></section>')
     G.add('/readings/', 'Tarot Reading Lengths, Prices & Booking | Namaste Tarot',
           'How tarot readings work at Namaste Tarot in Manhattan: 15 to 60 minute sessions, typical prices, in person or by phone, and how to book.', readings,
           ld=[G.faq_ld(faq)], crumbs=[('Home', '/'), ('Readings', '/readings/')])
