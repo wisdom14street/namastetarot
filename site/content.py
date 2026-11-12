@@ -2,6 +2,7 @@
 import json, os, re
 import engine as G
 E = G.E
+NB_BOOK = G.BOOK + '?utm_source=' + G.DOMAIN + '&utm_medium=referral&utm_campaign=sister_site'  # Namaste Bookshop booking page, tagged per sister site
 BUSINESS_TYPE = 'Store'
 THEME_COLOR = '#2a1640'
 FONTS = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap'
@@ -19,7 +20,7 @@ def shell(pg):
     return (f'<body><a class="skip" href="#main">Skip to content</a><header class="mast"><a class="seal" href="/" aria-label="Namaste Tarot home">'
             f'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>'
             f'<path d="M24 14l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L24 28.4l-5.9 3.6 1.7-6.7-5.3-4.4 6.9-.5z" fill="#d9a441"/></svg><span>Namaste <b>Tarot</b></span></a>'
-            f'{G.cart_button()}<nav class="menu" aria-label="Main">{nav}</nav></header><main id="main">{pg["body"]}</main>'
+            f'<a class="mbook" href="{E(NB_BOOK)}">Book a reading</a>{G.cart_button()}<nav class="menu" aria-label="Main">{nav}</nav></header><main id="main">{pg["body"]}</main>'
             f'<footer class="foot"><div class="fcol"><b>Namaste Tarot</b><p>Tarot readings and tarot goods on West 14th Street, Manhattan.</p>'
             f'<p><a href="tel:{G.TEL}">{G.PHONE}</a><br><a href="mailto:{G.EMAIL}">{G.EMAIL}</a></p></div>'
             f'<div class="fcol"><b>Hours</b><p>' + '<br>'.join(f'{d}: {h}' for d, h in G.HOURS) + '</p></div>'
@@ -163,7 +164,7 @@ def pages():
             f'<h1>Have your cards read. Then take a deck home.</h1>'
             f'<p class="lede">Namaste Tarot pairs a tarot reading with the tools of the craft. Sit with one of our readers for fifteen minutes or a full hour, '
             f'then choose a deck, pouch or talisman from our shelf and order it right here.</p>'
-            f'<p><a class="pill big" href="/readers/">Book a tarot reading</a> <a class="ghost" href="/decks/">See the decks</a></p></div></section>'
+            f'<p><a class="pill big" href="{E(NB_BOOK)}">Book a tarot reading</a> <a class="ghost" href="/readers/">Readers by style</a> <a class="ghost" href="/decks/">See the decks</a></p></div></section>'
             f'<section class="trio"><article><h2>A reading</h2><p>Sessions come in 15-minute steps, up to a full hour. Most readers start at about $35 for 15 minutes, and you confirm the figure before paying.</p><a href="/readings/">How readings work here</a></article>'
             f'<article><h2>A reader</h2><p>Some readers use the Thoth deck, some add Lenormand or astrology, and some read mostly by intuition. Pick by style.</p><a href="/readers/">Readers by deck and style</a></article>'
             f'<article><h2>A deck</h2><p>{n_decks} tarot decks in stock, plus oracle decks, sets and books, with prices checked every day.</p><a href="/shop/">Visit the shop</a></article></section>'
@@ -182,6 +183,7 @@ def pages():
         ('Can I get a reading if I live outside New York?', 'Yes. Several readers take phone sessions at the same prices as in person. Phone readers are marked on their profiles.'),
     ]
     readings = (f'<section class="page"><h1>Tarot readings at Namaste Tarot</h1><p class="lede">A Namaste Tarot reading is a seat at a small table on 14th Street with one reader, one deck and your question.</p>'
+                f'<p><a class="pill big" href="{E(NB_BOOK)}">Book a reading</a> <a class="ghost" href="/readers/">Compare readers first</a></p>'
                 f'<h2>Choosing a length</h2><table class="len"><tr><th>Length</th><th>Good for</th></tr>'
                 f'<tr><td>15 minutes</td><td>One clear question and a short spread</td></tr><tr><td>30 minutes</td><td>A few related questions, or one bigger spread</td></tr>'
                 f'<tr><td>45 minutes</td><td>Two or three areas of life, with time to talk</td></tr><tr><td>60 minutes</td><td>A full look at where things stand, or a reading combined with astrology</td></tr></table>'
@@ -191,7 +193,7 @@ def pages():
                 f'<h2>Where you sit</h2><p>In-person readings take place either at the tables inside Namaste Bookshop, {G.ADDR}, or in the private rooms upstairs at {G.HC_STREET}. '
                 f'Your booking confirmation tells you where to go.</p>'
                 f'<h2>Questions people ask before booking</h2><dl class="faq">' + ''.join(f'<dt>{q}</dt><dd>{a}</dd>' for q, a in faq) + '</dl>'
-                f'<p><a class="pill big" href="/readers/">Choose a reader</a></p></section>')
+                f'<p><a class="pill big" href="{E(NB_BOOK)}">Book a reading</a> <a class="ghost" href="/readers/">Choose a reader</a></p></section>')
     G.add('/readings/', 'Tarot Reading Lengths, Prices & Booking | Namaste Tarot',
           'How tarot readings work at Namaste Tarot in Manhattan: 15 to 60 minute sessions, typical prices, in person or by phone, and how to book.', readings,
           ld=[G.faq_ld(faq)], crumbs=[('Home', '/'), ('Readings', '/readings/')])
@@ -219,6 +221,7 @@ CSS = """.len td:first-child,.len th:first-child{white-space:nowrap}
 :root{--ink:#2a1640;--gold:#d9a441;--paper:#fbf7ef;--soft:#efe6f5;--text:#2b2433;--accent:#2a1640;--onaccent:#fff;--onink:#fff;--body:Lora,Georgia,serif;--display:Cinzel,Georgia,serif;--btnr:99px;--r:10px;--line:#ddd3e8;--muted:#5d5566;--focus:#d9a441}
 .mast{position:relative}.cartbtn{position:absolute;right:14px;top:14px;color:#fff;width:30px;height:30px;display:block}.cartbtn svg{width:28px;height:28px}.cartn{position:absolute;top:-6px;right:-8px;background:var(--gold);color:var(--ink);border-radius:99px;font:700 .7rem sans-serif;padding:2px 6px}
 .ghost.sm{padding:2px 0;font-size:.85rem}
+.mbook{display:inline-block;margin:4px 0 0 12px;background:var(--gold);color:var(--ink);padding:6px 14px;border-radius:99px;font-weight:700;font-size:.9rem;text-decoration:none;vertical-align:middle}
 .rhead{display:flex;gap:16px;align-items:center}.rhead img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);flex:none}.rhead h1{margin:0}p.svc{background:#fff;padding:12px 14px;border-radius:8px;border-left:4px solid var(--gold)}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 22px;border-radius:99px;text-decoration:none;font-weight:600;text-align:center}.ccheck{display:block}
 button.pill{border:0;cursor:pointer;font:inherit;font-weight:600}.facts{padding-left:1.1em}
