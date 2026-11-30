@@ -17,9 +17,9 @@ STREET, CITY, REGION, ZIP = '2 West 14th Street', 'New York', 'NY', '10011'
 ADDR = f'{STREET}, {CITY}, {REGION} {ZIP}'
 GEO = (40.73602, -73.99404)
 HC_STREET = '80 Fifth Avenue, Suite 1104'
-HOURS = [('Monday to Thursday', '11 AM to 8 PM'), ('Friday and Saturday', '11 AM to 9 PM'), ('Sunday', '11 AM to 7 PM')]
+HOURS = [('Monday to Thursday', '11 AM to 8 PM'), ('Friday and Saturday', '11 AM to 9 PM'), ('Sunday', '11 AM to 8 PM')]
 HOURS_LD = [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': d, 'opens': o, 'closes': c} for d, o, c in
-            [(['Monday', 'Tuesday', 'Wednesday', 'Thursday'], '11:00', '20:00'), (['Friday', 'Saturday'], '11:00', '21:00'), (['Sunday'], '11:00', '19:00')]]
+            [(['Monday', 'Tuesday', 'Wednesday', 'Thursday'], '11:00', '20:00'), (['Friday', 'Saturday'], '11:00', '21:00'), (['Sunday'], '11:00', '20:00')]]
 MAPS = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote_plus('Namaste Bookshop, 2 West 14th Street, New York, NY 10011')
 DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=' + urllib.parse.quote_plus('2 West 14th Street, New York, NY 10011')
 PHONE_PAGE = SHOP + '/pages/phone-tarot-readings'
