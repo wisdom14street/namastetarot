@@ -51,6 +51,7 @@ READERS_BY_DECK = [
    ('priya', 'A third-generation astrologer who also reads tarot.'),
    ('bubblesz', 'A tarot reader, astrologist, clairvoyant, yogi and somatic coach; also offers astrology and intuitive coaching.')]),
  ('Readers who lead with intuition', [
+   ('adama-the-alchemist', 'A third-generation spiritual advisor; clairaudient and clairvoyant tarot, with a focus on self-empowerment and life transitions.'),
    ('rebecca-martinez', 'Bilingual sessions, English or Spanish, guided by what she hears as she reads.'),
    ('catherine-marks', 'Psychic tarot from a clairvoyant who also works as a medium.'),
    ('andrea-dopewitchkira', 'Eleven years of tarot, with a longer "Witch Talk" session if you want to keep talking.'),
