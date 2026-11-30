@@ -48,7 +48,8 @@ READERS_BY_DECK = [
    ('lu-camy', 'Her own illustrated oracle deck, Soul Synergy, sits on the table next to the tarot.'),
    ('dainichi-lazuli', 'Mixes tarot with Vedic astrology, numerology, crystals and Norse runes.'),
    ('alexander-d-santiago', 'Offers tarot on its own or combined with Western or Vedic chart work.'),
-   ('priya', 'A third-generation astrologer who also reads tarot.')]),
+   ('priya', 'A third-generation astrologer who also reads tarot.'),
+   ('bubblesz', 'A tarot reader, astrologist, clairvoyant, yogi and somatic coach; also offers astrology and intuitive coaching.')]),
  ('Readers who lead with intuition', [
    ('rebecca-martinez', 'Bilingual sessions, English or Spanish, guided by what she hears as she reads.'),
    ('catherine-marks', 'Psychic tarot from a clairvoyant who also works as a medium.'),
@@ -56,7 +57,8 @@ READERS_BY_DECK = [
    ('brinly-erin', 'Clairvoyant and clairaudient, with a focus on self-worth and inner strength.'),
    ('high-priestess-judith', 'Known as La Gitana; love questions are her specialty.'),
    ('sophia-strange', 'Writes you a short poem from what comes up in the spread.'),
-   ('tyler-t-mann-tarot', 'Reads like a motivational coach and keeps the advice practical.')]),
+   ('tyler-t-mann-tarot', 'Reads like a motivational coach and keeps the advice practical.'),
+   ('gretchen-wylder', 'A tarot reader and medium, reading professionally since 2014, including Halloween seasons in Salem.')]),
 ]
 
 GROUP_OF = {k: h for h, items in READERS_BY_DECK for k, _ in items}
@@ -168,7 +170,7 @@ def pages():
             f'<p class="lede">Namaste Tarot pairs a tarot reading with the tools of the craft. Sit with one of our readers for fifteen minutes or a full hour, '
             f'then choose a deck, pouch or talisman from our shelf and order it right here.</p>'
             f'<p><a class="pill big" href="{E(NB_BOOK)}">Book a tarot reading</a> <a class="ghost" href="/readers/">Readers by style</a> <a class="ghost" href="/decks/">See the decks</a></p></div></section>'
-            f'<section class="trio"><article><h2>A reading</h2><p>Sessions come in 15-minute steps, up to a full hour. Most readers start at about $35 for 15 minutes, and you confirm the figure before paying.</p><a href="/readings/">How readings work here</a></article>'
+            f'<section class="trio"><article><h2>A reading</h2><p>Sessions come in 15-minute steps, up to a full hour. Most online bookings start at $36.51 for 15 minutes on Square (some specialists start at $41.68), and you confirm the total before paying.</p><a href="/readings/">How readings work here</a></article>'
             f'<article><h2>A reader</h2><p>Some readers use the Thoth deck, some add Lenormand or astrology, and some read mostly by intuition. Pick by style.</p><a href="/readers/">Readers by deck and style</a></article>'
             f'<article><h2>A deck</h2><p>{n_decks} tarot decks in stock, plus oracle decks, sets and books, with prices checked every day.</p><a href="/shop/">Visit the shop</a></article></section>'
             f'<section class="band"><h2>On the shelf this week</h2><ul class="grid">' + ''.join(S.card(x, 'decks') for x in shelf8) + '</ul>'
@@ -190,7 +192,7 @@ def pages():
                 f'<h2>Choosing a length</h2><table class="len"><tr><th>Length</th><th>Good for</th></tr>'
                 f'<tr><td>15 minutes</td><td>One clear question and a short spread</td></tr><tr><td>30 minutes</td><td>A few related questions, or one bigger spread</td></tr>'
                 f'<tr><td>45 minutes</td><td>Two or three areas of life, with time to talk</td></tr><tr><td>60 minutes</td><td>A full look at where things stand, or a reading combined with astrology</td></tr></table>'
-                f'<p>Each reader chooses their own rates. Many charge about $35 for 15 minutes and $130 to $140 for an hour; a few specialists charge more. You always see the cost on the booking screen first.</p>'
+                f'<p>Each reader chooses their own rates. On Square, most online bookings are $36.51 for 15 minutes and $134.75 to $145.09 for an hour; some specialists start at $41.68. That figure is the total Square shows when you book online, and you confirm it before paying.</p>'
                 f'<h2>Booking</h2><ol class="steps"><li>Pick a reader on the <a href="/readers/">readers page</a> and open their profile.</li>'
                 f'<li>Pick in-person or phone, then a length and a time.</li><li>Pay online, then come in a few minutes early, or keep your phone nearby for a phone session.</li></ol>'
                 f'<h2>Where you sit</h2><p>In-person readings take place either at the tables inside Namaste Bookshop, {G.ADDR}, or in the private rooms upstairs at {G.HC_STREET}. '
