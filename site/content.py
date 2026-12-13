@@ -54,7 +54,7 @@ READERS_BY_DECK = [
    ('adama-the-alchemist', 'A third-generation spiritual advisor; clairaudient and clairvoyant tarot, with a focus on self-empowerment and life transitions.'),
    ('rebecca-martinez', 'Bilingual sessions, English or Spanish, guided by what she hears as she reads.'),
    ('catherine-marks', 'Psychic tarot from a clairvoyant who also works as a medium.'),
-   ('andrea-dopewitchkira', 'Eleven years of tarot, with a longer "Witch Talk" session if you want to keep talking.'),
+   ('andrea-dopewitchkira', 'Tarot and oracle card-led sessions, plus a longer "Witch Talk" session if you want to keep talking.'),
    ('brinly-erin', 'Clairvoyant and clairaudient, with a focus on self-worth and inner strength.'),
    ('high-priestess-judith', 'Known as La Gitana; love questions are her specialty.'),
    ('sophia-strange', 'Writes you a short poem from what comes up in the spread.'),
